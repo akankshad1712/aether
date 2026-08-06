@@ -1,4 +1,4 @@
-#!/bin/sh
+git rev-list --all --not HEAD#!/bin/sh
 # Test that non-exported symbols are correctly rejected by the compiler.
 # This test expects compilation to FAIL.
 
