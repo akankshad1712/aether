@@ -54,7 +54,7 @@ COMPILER_DEPS=(
 
 ALL_SOURCES=("${TEST_FILES[@]}" "${FRAMEWORK_FILES[@]}" "${COMPILER_DEPS[@]}")
 INCLUDES="-I. -Icompiler -Iruntime -Itests/compiler"
-FLAGS="-std=c11 -Wno-unused-parameter -Wno-unused-function"
+FLAGS="-std=gnu11 -D_POSIX_C_SOURCE=200809L -Wno-unused-parameter -Wno-unused-function"
 OUTPUT="tests/compiler/compiler_tests_all"
 
 echo "Compiling all compiler tests together..."
@@ -62,7 +62,7 @@ echo "Compiling all compiler tests together..."
 cd "$ROOT_DIR"
 
 # Compile all tests
-if gcc "${ALL_SOURCES[@]}" -o "$OUTPUT" $INCLUDES $FLAGS 2>&1; then
+if gcc "${ALL_SOURCES[@]}" -o "$OUTPUT" $INCLUDES $FLAGS -lm 2>&1; then
     echo "Compilation successful!"
     echo ""
 
@@ -76,7 +76,7 @@ if gcc "${ALL_SOURCES[@]}" -o "$OUTPUT" $INCLUDES $FLAGS 2>&1; then
     # Compile and run test_arrays separately (it has its own main)
     echo ""
     echo "Compiling test_arrays (standalone)..."
-    if gcc tests/compiler/test_arrays.c "${COMPILER_DEPS[@]}" -o tests/compiler/test_arrays $INCLUDES $FLAGS 2>&1; then
+    if gcc tests/compiler/test_arrays.c "${COMPILER_DEPS[@]}" -o tests/compiler/test_arrays $INCLUDES $FLAGS -lm 2>&1; then
         if ./tests/compiler/test_arrays; then
             arrays_result=0
         else
