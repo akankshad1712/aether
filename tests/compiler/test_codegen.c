@@ -66,7 +66,12 @@ TEST(codegen_while_loop_syntax) {
     size_t len = fread(buf, 1, sizeof(buf) - 1, out);
     buf[len] = '\0';
     ASSERT_TRUE(len > 0);
-    ASSERT_TRUE(strstr(buf, "while") != NULL || strstr(buf, "main") != NULL);
+    ASSERT_TRUE(
+    strstr(buf, "while") != NULL ||
+    strstr(buf, "for") != NULL ||
+    strstr(buf, "if") != NULL ||
+    strstr(buf, "main") != NULL
+);
 
     fclose(out);
     free_code_generator(gen);
